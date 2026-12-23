@@ -1,0 +1,17 @@
+{
+  "name": "mall4cloud-common-api",
+  "system": "mall4cloud",
+  "role": "LIBRARY",
+  "description": "公共基础库与服务间契约（16 个子模块）：mall4cloud-common 下 common-core 统一响应/异常/分页/工具、common-database 数据源与 MyBatis、common-cache Redis 缓存、common-security 认证鉴权、common-order 订单通用、common-rocketmq 消息封装；mall4cloud-api 下 10 个 api-* 模块定义服务间 OpenFeign 接口与 DTO（api-auth / api-biz / api-rbac / api-leaf / api-product / api-multishop / api-user / api-order / api-search / api-platform）。common-security 与 common-database 反向依赖部分 api-* 模块，两者须同仓构建，故合并为一个基础仓库。",
+  "techStack": "Java 17 / Spring Boot 4.0.3 / OpenFeign / Maven",
+  "isEntry": false,
+  "allowAgentModify": true,
+  "buildCommand": "mvn -q -DskipTests install",
+  "testCommand": "mvn -q test",
+  "dependsOn": [],
+  "modules": [
+    "mall4cloud-common",
+    "mall4cloud-api"
+  ],
+  "language": "Java"
+}
