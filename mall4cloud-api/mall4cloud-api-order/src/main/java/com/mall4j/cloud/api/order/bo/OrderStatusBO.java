@@ -10,6 +10,11 @@ public class OrderStatusBO {
 
     private Integer status;
 
+    /**
+     * 关闭原因：1 超时未支付，4 买家取消
+     */
+    private Integer closeType;
+
     public Long getOrderId() {
         return orderId;
     }
@@ -26,11 +31,20 @@ public class OrderStatusBO {
         this.status = status;
     }
 
+    public Integer getCloseType() {
+        return closeType;
+    }
+
+    public void setCloseType(Integer closeType) {
+        this.closeType = closeType;
+    }
+
     @Override
     public String toString() {
         return "OrderStatusBO{" +
                 "orderId=" + orderId +
                 ", status=" + status +
+                ", closeType=" + closeType +
                 '}';
     }
 }
