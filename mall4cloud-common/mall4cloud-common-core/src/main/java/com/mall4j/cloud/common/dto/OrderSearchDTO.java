@@ -26,6 +26,9 @@ public class OrderSearchDTO {
     @Schema(description = "是否已经支付，1：已经支付过，0：没有支付过" )
     private Integer isPayed;
 
+    @Schema(description = "关闭原因 1：超时未支付 4：买家取消" )
+    private Integer closeType;
+
     /**
      * 订购流水号
      */
@@ -91,6 +94,14 @@ public class OrderSearchDTO {
 
     public void setIsPayed(Integer isPayed) {
         this.isPayed = isPayed;
+    }
+
+    public Integer getCloseType() {
+        return closeType;
+    }
+
+    public void setCloseType(Integer closeType) {
+        this.closeType = closeType;
     }
 
     public Long getOrderId() {
@@ -180,6 +191,7 @@ public class OrderSearchDTO {
                 ", shopId=" + shopId +
                 ", status=" + status +
                 ", isPayed=" + isPayed +
+                ", closeType=" + closeType +
                 ", orderId=" + orderId +
                 ", startTime=" + startTime +
                 ", endTime=" + endTime +
