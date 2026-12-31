@@ -35,6 +35,28 @@ public class SpuSearchVO {
     @Schema(description = "商品介绍主图" )
     private String mainImgUrl;
 
+    @Schema(description = "商品状态：1 上架 / 0 下架" )
+    private Integer spuStatus;
+
+    @Schema(description = "商品库存数量" )
+    private Integer stock;
+
+    public Integer getSpuStatus() {
+        return spuStatus;
+    }
+
+    public void setSpuStatus(Integer spuStatus) {
+        this.spuStatus = spuStatus;
+    }
+
+    public Integer getStock() {
+        return stock;
+    }
+
+    public void setStock(Integer stock) {
+        this.stock = stock;
+    }
+
     public String getMainImgUrl() {
         return mainImgUrl;
     }
@@ -118,6 +140,8 @@ public class SpuSearchVO {
                 ", hasStock=" + hasStock +
                 ", saleNum=" + saleNum +
                 ", mainImgUrl='" + mainImgUrl + '\'' +
+                ", spuStatus=" + spuStatus +
+                ", stock=" + stock +
                 '}';
     }
 }
