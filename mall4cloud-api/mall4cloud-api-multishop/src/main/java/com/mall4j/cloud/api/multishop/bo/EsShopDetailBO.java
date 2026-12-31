@@ -27,6 +27,17 @@ public class EsShopDetailBO extends BaseVO{
     @Schema(description = "店铺状态(-1:未开通 0: 停业中 1:营业中)" )
     private Integer shopStatus;
 
+    /**
+     * 店铺是否处于营业中（仅营业中才可售）
+     * <p>
+     * 兼容性说明：shopStatus 为 null（历史数据或店铺数据缺失）时返回 false，
+     * 即按不可售处理，避免把非营业店铺误判为可售。
+     * @return true 表示营业中，可售；false 表示不可售
+     */
+    public boolean isShopOpen() {
+        return shopStatus != null && shopStatus == 1;
+    }
+
 	public Long getShopId() {
 		return shopId;
 	}
