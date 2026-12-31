@@ -45,6 +45,12 @@ public class ProductSearchDTO {
     @Schema(description = "价格区间查询-最高价" )
     private Long maxPrice;
 
+    @Schema(description = "库存区间查询-最低库存" )
+    private Integer minStock;
+
+    @Schema(description = "库存区间查询-最高库存" )
+    private Integer maxStock;
+
     @Schema(description = "店铺id" )
     private Long shopId;
 
@@ -228,6 +234,22 @@ public class ProductSearchDTO {
         this.maxPrice = maxPrice;
     }
 
+    public Integer getMinStock() {
+        return minStock;
+    }
+
+    public void setMinStock(Integer minStock) {
+        this.minStock = minStock;
+    }
+
+    public Integer getMaxStock() {
+        return maxStock;
+    }
+
+    public void setMaxStock(Integer maxStock) {
+        this.maxStock = maxStock;
+    }
+
     public Long getShopId() {
         return shopId;
     }
@@ -306,6 +328,8 @@ public class ProductSearchDTO {
                 ", hasStock=" + hasStock +
                 ", minPrice=" + minPrice +
                 ", maxPrice=" + maxPrice +
+                ", minStock=" + minStock +
+                ", maxStock=" + maxStock +
                 ", shopId=" + shopId +
                 ", attrIds='" + attrIds + '\'' +
                 ", spuStatus=" + spuStatus +
