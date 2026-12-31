@@ -18,6 +18,14 @@ public class EsProductBO {
     private Long spuId;
 
     /**
+     * 所属店铺营业状态（可选，向后兼容）
+     * <p>
+     * 取值口径与店铺域 shopStatus 一致：-1:未开通 0:停业中 1:营业中。
+     * 供搜索服务构建/更新商品索引时同步店铺营业状态，为 null 时按不可售处理。
+     */
+    private Integer shopStatus;
+
+    /**
      * 商品名称
      */
     private String spuName;
@@ -185,6 +193,14 @@ public class EsProductBO {
 
     public void setSpuId(Long spuId) {
         this.spuId = spuId;
+    }
+
+    public Integer getShopStatus() {
+        return shopStatus;
+    }
+
+    public void setShopStatus(Integer shopStatus) {
+        this.shopStatus = shopStatus;
     }
 
     public String getSpuName() {

@@ -15,6 +15,16 @@ public class ProductSearchDTO {
     @Schema(description = "页面传递过来的全文匹配关键字" )
     private String keyword;
 
+    /**
+     * 店铺营业状态过滤（可选，向后兼容）
+     * <p>
+     * 取值口径与店铺域 shopStatus 一致：-1:未开通 0:停业中 1:营业中。
+     * 为 null 时不做店铺营业状态过滤，保持既有搜索语义不变；
+     * 用户端搜索传入 1（仅营业中店铺商品），平台端管理搜索保持 null（全量可见）。
+     */
+    @Schema(description = "店铺营业状态过滤(-1:未开通 0:停业中 1:营业中)，为空时不过滤" )
+    private Integer shopStatus;
+
     @Schema(description = "品牌id,可以多选" )
     private String brandIds;
 
@@ -202,6 +212,14 @@ public class ProductSearchDTO {
 
     public void setSelfShop(Integer selfShop) {
         this.selfShop = selfShop;
+    }
+
+    public Integer getShopStatus() {
+        return shopStatus;
+    }
+
+    public void setShopStatus(Integer shopStatus) {
+        this.shopStatus = shopStatus;
     }
 
     public Integer getHasStock() {

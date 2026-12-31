@@ -28,16 +28,24 @@ public interface ShopDetailFeignClient {
 
     /**
      * 根据店铺id获取店铺信息
+     * <p>
+     * 返回的 {@link EsShopDetailBO} 中包含店铺营业状态 shopStatus
+     * (-1:未开通 0:停业中 1:营业中)，供商品、订单、搜索等下游统一判断店铺是否可售。
+     * 店铺不存在或已删除时返回空数据，调用方需按不可售处理。
      * @param shopId 店铺id
-     * @return 店铺信息
+     * @return 店铺信息（含营业状态）
      */
     @GetMapping(value = FeignInsideAuthConfig.FEIGN_INSIDE_URL_PREFIX + "/insider/shopDetail/getShopByShopId")
     ServerResponseEntity<EsShopDetailBO> getShopByShopId(@RequestParam("shopId") Long shopId);
 
     /**
      * 根据店铺id列表， 获取店铺列表信息
+     * <p>
+     * 返回的 {@link ShopDetailVO} 中包含店铺营业状态 shopStatus
+     * (-1:未开通 0:停业中 1:营业中)，供商品、订单、搜索等下游批量判断店铺是否可售。
+     * 已删除或不存在的店铺不会出现在返回列表中，调用方需按不可售处理。
      * @param shopIds 店铺id列表
-     * @return 店铺列表信息
+     * @return 店铺列表信息（含营业状态）
      */
     @GetMapping(value = FeignInsideAuthConfig.FEIGN_INSIDE_URL_PREFIX + "/insider/shopDetail/listByShopIds")
     ServerResponseEntity<List<ShopDetailVO>> listByShopIds(@RequestParam("shopIds") List<Long> shopIds);

@@ -13,6 +13,15 @@ public class ShopInfoSearchVO {
     @Schema(description = "店铺名称 搜索华为的时候，可以把华为的旗舰店搜索出来" )
     private String shopName;
 
+    /**
+     * 店铺营业状态（可选，向后兼容）
+     * <p>
+     * 取值口径与店铺域 shopStatus 一致：-1:未开通 0:停业中 1:营业中。
+     * 为 null 时（历史索引数据或店铺数据缺失）按不可售处理，不得展示为可售。
+     */
+    @Schema(description = "店铺营业状态(-1:未开通 0:停业中 1:营业中)" )
+    private Integer shopStatus;
+
     @Schema(description = "店铺id" )
     private Long shopId;
 
@@ -29,6 +38,14 @@ public class ShopInfoSearchVO {
 
     public void setShopName(String shopName) {
         this.shopName = shopName;
+    }
+
+    public Integer getShopStatus() {
+        return shopStatus;
+    }
+
+    public void setShopStatus(Integer shopStatus) {
+        this.shopStatus = shopStatus;
     }
 
     public Long getShopId() {
